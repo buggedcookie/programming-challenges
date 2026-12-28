@@ -1,3 +1,5 @@
+name: ChallengeTracker
+
 on:
   push:
     branches: [main]
@@ -36,13 +38,37 @@ jobs:
         run: |
           ./ChallengeTracker/ChallengeTracker/bin/Release/net10.0/linux-x64/publish/ChallengeTracker
 
+      - name: Debug generated file
+        run: |
+          echo "=== Working directory ==="
+          pwd
+
+          echo "=== Generated progress.md ==="
+          ls -lah ./progress.md
+          cat ./progress.md
+
+          echo "=== Git tracking ==="
+          git ls-files progress.md
+
+          echo "=== Git status ==="
+          git status --short --ignored
+
+          echo "=== Git diff ==="
+          git diff -- progress.md
+
+          echo "=== Ignore check ==="
+          git check-ignore -v progress.md || true
+
       - name: Commit generated progress.md
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add progress.md
+          git add -f progress.md
+
+          echo "=== Staged changes ==="
+          git diff --cached --stat
 
           if ! git diff --cached --quiet; then
             git commit -m "Update challenge progress [skip ci]"
