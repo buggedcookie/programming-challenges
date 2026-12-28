@@ -7,9 +7,9 @@ using OfficeIMO.OpenDocument;
 
 public class Config
 {
-    public string OdsChallengesFilePath { get; set; } = AppContext.BaseDirectory + "Challenges.ods";
-    public string MarkdownTemplateFilePath { get; set; } = AppContext.BaseDirectory + "progress.md.template";
-    public string MarkdownFilePath { get; set; } = AppContext.BaseDirectory + "progress.md";
+    public string OdsChallengesFilePath { get; set; } = "Challenges.ods";
+    public string MarkdownTemplateFilePath { get; set; } = "progress.md.template";
+    public string MarkdownFilePath { get; set; } = "progress.md";
 
     public void LoadConfig(string input)
     {
@@ -23,15 +23,15 @@ public class Config
             switch (kp[0].ToLower())
             {
                 case "odschallengesfilepath":
-                    OdsChallengesFilePath = AppContext.BaseDirectory + kp[1];
+                    OdsChallengesFilePath = kp[1];
                     Console.WriteLine($"OdsChallengesFilePath is now set to {OdsChallengesFilePath}");
                     break;
                 case "markdowntemplatefilepath":
-                    MarkdownTemplateFilePath = AppContext.BaseDirectory + kp[1];
+                    MarkdownTemplateFilePath = p[1];
                     Console.WriteLine($"MarkdownTemplateFilePath is now set to {MarkdownTemplateFilePath}");
                     break;
                 case "markdownfilepath":
-                    MarkdownFilePath = AppContext.BaseDirectory + kp[1];
+                    MarkdownFilePath = kp[1];
                     Console.WriteLine($"MarkdownFilePath is now set to {MarkdownFilePath}");
                     break;
                 default:
@@ -46,7 +46,7 @@ class Program
     static void Main(string[] args)
     {
         Config config  = new Config();
-        config.LoadConfig(File.ReadAllText(AppContext.BaseDirectory + "./config.conf"));
+        config.LoadConfig(File.ReadAllText("./ChallengeTracker/config.conf"));
         
         List<ChallengeElement> challengeElements = new();
         ChallengeElementBuilder elementBuilder = new ChallengeElementBuilder();
