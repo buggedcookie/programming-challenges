@@ -7,9 +7,9 @@ using OfficeIMO.OpenDocument;
 
 public class Config
 {
-    public string OdsChallengesFilePath { get; set; } = "Challenges.ods";
-    public string MarkdownTemplateFilePath { get; set; } = "progress.md.template";
-    public string MarkdownFilePath { get; set; } = "progress.md";
+    public string OdsChallengesFilePath { get; set; } = AppContext.BaseDirectory + "Challenges.ods";
+    public string MarkdownTemplateFilePath { get; set; } = AppContext.BaseDirectory + "progress.md.template";
+    public string MarkdownFilePath { get; set; } = AppContext.BaseDirectory + "progress.md";
 
     public void LoadConfig(string input)
     {
