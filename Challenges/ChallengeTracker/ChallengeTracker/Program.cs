@@ -23,15 +23,15 @@ public class Config
             switch (kp[0].ToLower())
             {
                 case "odschallengesfilepath":
-                    OdsChallengesFilePath = kp[1];
+                    OdsChallengesFilePath = AppContext.BaseDirectory + kp[1];
                     Console.WriteLine($"OdsChallengesFilePath is now set to {OdsChallengesFilePath}");
                     break;
                 case "markdowntemplatefilepath":
-                    MarkdownTemplateFilePath = kp[1];
+                    MarkdownTemplateFilePath = AppContext.BaseDirectory + kp[1];
                     Console.WriteLine($"MarkdownTemplateFilePath is now set to {MarkdownTemplateFilePath}");
                     break;
                 case "markdownfilepath":
-                    MarkdownFilePath = kp[1];
+                    MarkdownFilePath = AppContext.BaseDirectory + kp[1];
                     Console.WriteLine($"MarkdownFilePath is now set to {MarkdownFilePath}");
                     break;
                 default:
