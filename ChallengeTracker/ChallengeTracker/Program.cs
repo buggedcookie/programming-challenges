@@ -27,7 +27,7 @@ public class Config
                     Console.WriteLine($"OdsChallengesFilePath is now set to {OdsChallengesFilePath}");
                     break;
                 case "markdowntemplatefilepath":
-                    MarkdownTemplateFilePath = p[1];
+                    MarkdownTemplateFilePath = kp[1];
                     Console.WriteLine($"MarkdownTemplateFilePath is now set to {MarkdownTemplateFilePath}");
                     break;
                 case "markdownfilepath":
