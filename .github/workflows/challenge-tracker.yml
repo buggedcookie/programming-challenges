@@ -1,19 +1,35 @@
-name: Challenge Tracker Automation
+
+name: ChallengeTracker
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  run:
+  run-challenge-tracker:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish ChallengeTracker
+        run: |
+          dotnet publish ./ChallengeTracker/ChallengeTracker/ChallengeTracker.csproj \
+            -c Release \
+            -r linux-x64 \
+            --self-contained true \
+            -p:PublishAot=true \
+            -p:IlcInstructionSet=x86-64
+
       - name: Execute ChallengeTracker
         run: |
-          chmod +x ./Tracker/ChallengeTracker
-          ./Tracker/ChallengeTracker
+          ./ChallengeTracker/ChallengeTracker/bin/Release/net10.0/linux-x64/publish/ChallengeTracker
