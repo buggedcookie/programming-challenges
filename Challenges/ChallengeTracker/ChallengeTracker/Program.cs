@@ -46,7 +46,7 @@ class Program
     static void Main(string[] args)
     {
         Config config  = new Config();
-        config.LoadConfig(File.ReadAllText("./config.conf"));
+        config.LoadConfig(File.ReadAllText(AppContext.BaseDirectory + "./config.conf"));
         
         List<ChallengeElement> challengeElements = new();
         ChallengeElementBuilder elementBuilder = new ChallengeElementBuilder();
