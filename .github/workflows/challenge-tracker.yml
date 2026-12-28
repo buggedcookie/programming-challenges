@@ -15,5 +15,5 @@ jobs:
 
       - name: Execute ChallengeTracker
         run: |
-          chmod +x ./Tracker/publish/ChallengeTracker
-          ./Tracker/publish/ChallengeTracker
+          chmod +x ./Tracker/ChallengeTracker
+          ./Tracker/ChallengeTracker
