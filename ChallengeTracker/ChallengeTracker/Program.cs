@@ -17,7 +17,7 @@ class Program
         List<Challenge> interpretedChallenges = interpreter.InterpretFile(config.OdsChallengesFilePath);
         
         string markdown = challengeMarkdownGenerator.GenerateFromTemplateFile(interpretedChallenges, config.MarkdownTemplateFilePath);
-        //WriteProgressionFile(config.MarkdownFilePath, markdown);
+        WriteProgressionFile(config.MarkdownFilePath, markdown);
         Console.WriteLine($"Template path: {Path.GetFullPath(config.MarkdownTemplateFilePath)}");
         Console.WriteLine($"Template exists: {File.Exists(config.MarkdownTemplateFilePath)}");
     }
