@@ -74,7 +74,7 @@ public class ChallengeMarkdownGenerator
         int inProgressChallenges = challenges.Count(c => c.CurrentProgressionStatus == ProgressionStatus.InProgress);
 
         builder.AppendLine("- **Completed**: " + completedChallenges);
-        builder.AppendLine("- **In Progress**: ** " + inProgressChallenges);
+        builder.AppendLine("- **In Progress**: " + inProgressChallenges);
         builder.AppendLine("- **Not Started**: " + notStartedChallenges);
         builder.AppendLine("- **Paused**: " + pausedChallenges);
         builder.AppendLine("- **Abandoned**: " + abandonedChallenges);
