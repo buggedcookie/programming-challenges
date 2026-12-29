@@ -18,6 +18,8 @@ class Program
         
         string markdown = challengeMarkdownGenerator.GenerateFromTemplateFile(interpretedChallenges, config.MarkdownTemplateFilePath);
         WriteProgressionFile(config.MarkdownFilePath, markdown);
+        Console.WriteLine($"Template path: {Path.GetFullPath(config.MarkdownTemplateFilePath)}");
+        Console.WriteLine($"Template exists: {File.Exists(config.MarkdownTemplateFilePath)}");
     }
 
     static void WriteProgressionFile(string pathWithFileNameAndExtension, string content)
