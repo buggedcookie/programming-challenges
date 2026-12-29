@@ -26,7 +26,7 @@ public class ChallengeMarkdownGenerator
     }
     public string GenerateFromTemplateFile(IReadOnlyList<Challenge> challenges, string textFilePath)
     {
-        bool canReadTemplateFile = TryReadTemplateFile("progress.md.template", out string template);
+        bool canReadTemplateFile = TryReadTemplateFile(textFilePath, out string template);
         if (!canReadTemplateFile)
         {
             Console.WriteLine("Couldn't read template.");
