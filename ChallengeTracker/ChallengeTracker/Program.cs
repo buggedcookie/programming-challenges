@@ -9,7 +9,7 @@ class Program
     static void Main(string[] args)
     {
         Config config = new Config();
-        config.TryLoadConfig(AppContext.BaseDirectory + "config.conf");
+        config.TryLoadConfig("./ChallengeTracker/config.conf");
         
         ChallengeMarkdownGenerator challengeMarkdownGenerator  = new();
         
