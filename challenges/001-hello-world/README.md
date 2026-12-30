@@ -1,9 +1,4 @@
 # 001 – Hello World
-
-|Category|Difficulty|Status|Languages|
-|---|---|---|---|
-|Basics|1/5|Not Started|---|
-
 ## Goal
 
 Print `Hello, World!` to the console.
