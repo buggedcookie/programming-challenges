@@ -57,8 +57,9 @@ public class ChallengeMarkdownGenerator
 
         foreach (Challenge challenge in challenges)
         {
+            string challengeNameLink = string.IsNullOrEmpty(challenge.SourceCodePath) ? challenge.Name : $"[{challenge.Name}]({challenge.SourceCodePath})";
             builder.AppendLine(
-                $"| {challenge.Id.ToString("D3")} | [{challenge.Name}]({challenge.SourceCodePath}) | {challenge.ProgrammingLanguages} | {challenge.Category} | {challenge.CurrentProgressionStatus} |");
+                $"| {challenge.Id.ToString("D3")} | {challengeNameLink} | {challenge.ProgrammingLanguages} | {challenge.Category} | {challenge.CurrentProgressionStatus} |");
         }
         return builder.ToString();
     }
