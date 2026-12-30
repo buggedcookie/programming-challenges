@@ -32,22 +32,22 @@ public class OdsChallengeFileInterpreter
     private void BuildChallengeElement(OdsSheet sheet, long row, long column, ChallengeBuilder builder)
     {
         string columnText = sheet.Cell(row, column).Text;
-        switch (sheet.Cell(0, column).Text.ToLower())
+        switch (sheet.Cell(0, column).Text.ToLowerInvariant())
         {
             case "id":
                 builder.WithId((int.TryParse(columnText, out var n) ? n : -1));
                 break;
             case "name":
-                builder.WithName(!string.IsNullOrEmpty(columnText) ? columnText : "---");
+                builder.WithName(columnText);
                 break;
             case "languages":
-                builder.WithLanguages(!string.IsNullOrEmpty(columnText) ? columnText : "---");
+                builder.WithLanguages(columnText);
                 break;
             case "category":
-                builder.WithCategory(!string.IsNullOrEmpty(columnText) ? columnText : "---");
+                builder.WithCategory(columnText);
                 break;
             case "source":
-                builder.WithSource(!string.IsNullOrEmpty(columnText) ? columnText : "./");
+                builder.WithSource(columnText);
                 break;
             case "status":
                 builder.WithStatus(GetStatusFromText(columnText));
