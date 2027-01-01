@@ -7,10 +7,10 @@ Ask the user to input a number, output if it's even or odd
 ## Requirements
 
 - [x] Let the user input any integral number
-- [ ] Must print the result of if it's even or odd
+- [x] Must print the result of if it's even or odd
 ## Bonus
 
-- [ ] Make it work with floating numbers
+- [x] Make it work with floating numbers
 
 ## Solutions
 
