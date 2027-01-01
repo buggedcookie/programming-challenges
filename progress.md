@@ -4,9 +4,9 @@ Challenges I'm working on to improve my programming and problem-solving skills
 
 ## Statistics
 
-- **Completed**: 2
+- **Completed**: 4
 - **In Progress**: 0
-- **Not Started**: 327
+- **Not Started**: 325
 - **Paused**: 0
 - **Abandoned**: 0
 
@@ -16,10 +16,10 @@ Challenges I'm working on to improve my programming and problem-solving skills
 | ID | Name | Languages | Category | Status |
 | --- | --- | --- | --- | --- |
 | 000 | [Example](./challenges/000-example/README.md) | C#,C++ | Algorithm | Completed |
-| 001 | [Hello World](./challenges/001-hello-world/README.md) | C++ | YourMom | Completed |
+| 001 | [Hello World](./challenges/001-hello-world/README.md) | C++ | Basics | Completed |
 | 002 | Simple Calculator | --- | Basics | NotStarted |
-| 003 | Temperature Converter | --- | Basics | NotStarted |
-| 004 | Even or Odd | --- | Basics | NotStarted |
+| 003 | [Temperature Converter](./challenges/003-temperature-converter/README.md) | --- | Basics | Completed |
+| 004 | [Even or Odd](./challenges/004-even-or-odd/README.md) | --- | Basics | Completed |
 | 005 | Leap Year Check | --- | Basics | NotStarted |
 | 006 | Multiplication Table | --- | Basics | NotStarted |
 | 007 | Unit Converter | --- | Basics | NotStarted |
